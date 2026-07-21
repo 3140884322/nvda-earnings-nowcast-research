@@ -32,10 +32,12 @@ from src.reporting.dashboard_metrics import (
     point_model_metrics,
     point_segment_metrics,
 )
+from src.reporting.current_forecast_page import render_current_forecast_page
+from src.reporting.postmortem_page import render_postmortem_page
 
 
 ROOT = Path(__file__).resolve().parent
-VALIDATED_OFFLINE_TEST_COUNT = 356
+VALIDATED_OFFLINE_TEST_COUNT = 651
 MODEL_ORDER = [
     "Guidance Midpoint Baseline",
     "Historical Guidance Beat Baseline",
@@ -437,7 +439,17 @@ def main() -> None:
         label_visibility="collapsed",
     ) or "English"
     t = lambda key: translate(language, key)
-    sections = ["overview", "points", "historical", "external", "intervals", "evidence", "quality"]
+    sections = [
+        "overview",
+        "current",
+        "postmortem",
+        "points",
+        "historical",
+        "external",
+        "intervals",
+        "evidence",
+        "quality",
+    ]
     nav_key = st.sidebar.radio(
         t("nav"),
         sections,
@@ -461,6 +473,18 @@ def main() -> None:
         "evidence": _evidence,
         "quality": _quality,
     }
+    if nav_key == "current":
+        try:
+            render_current_forecast_page(data, language, project_root=ROOT)
+        except Exception:
+            st.error(t("cf_page_error"))
+        return
+    if nav_key == "postmortem":
+        try:
+            render_postmortem_page(data, language, project_root=ROOT)
+        except Exception:
+            st.error(t("pm_page_error"))
+        return
     renderers[nav_key](data, language)
 
 

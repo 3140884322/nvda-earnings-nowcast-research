@@ -17,3 +17,9 @@ data/snapshots/*
 !data/snapshots/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+
+data/forecasts/locked/
+data/forecasts/postmortems/
+data/forecasts/private/
+data/manual_consensus.csv
+dist/

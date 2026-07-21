@@ -16,7 +16,7 @@ export SEC_USER_AGENT="<your SEC-compliant User-Agent with contact email>"
 Run:
 
 ```bash
-cd /Users/xiaoma/Desktop/Codex-Workspace/008-nvda_earnings_nowcast
+cd nvda-earnings-nowcast-research
 .venv/bin/python scripts/sec_live_smoke_test.py \
   --as-of-date 2026-07-21 \
   --snapshot-dir data/snapshots

@@ -1,0 +1,78 @@
+project_version: "1.1.0"
+schema_version: "1.1.0"
+forecast_version: "1.1.0-phase2"
+
+money:
+  canonical_currency: USD
+  canonical_unit: USD_billions
+  decimal_precision: 28
+  amount_quantum: "0.000001"
+  percentage_quantum: "0.00000001"
+  rounding: ROUND_HALF_EVEN
+
+historical_beat:
+  min_history_quarters: 8
+  aggregation: simple_expanding_mean
+
+expectations_gap:
+  near_consensus_relative_threshold: "0.01"
+
+evidence_strength:
+  high_min_history: 20
+  medium_min_history: 12
+  low_min_history: 8
+  basis:
+    - historical_sample_count
+    - as_of_validation
+    - required_data_completeness
+  disclaimer: >-
+    This is a data-sufficiency indicator, not a probability that the forecast
+    will be correct.
+
+code_snapshot:
+  algorithm: sha256
+  included_paths:
+    - config/current_forecast.yaml
+    - src/current_forecast/__init__.py
+    - src/current_forecast/models.py
+    - src/current_forecast/money.py
+    - src/current_forecast/service.py
+    - src/current_forecast/expectations_gap.py
+    - src/current_forecast/confidence.py
+    - src/current_forecast/locked_store.py
+    - src/models/historical_guidance_beat_baseline.py
+
+locked_store:
+  default_root: data/forecasts/locked
+  include_private_notes: false
+  model_name: Historical Guidance Beat Baseline
+  canonical_json_trailing_newline: true
+
+current_forecast_ui:
+  local_research_profiles:
+    - full
+  public_demo_profiles:
+    - demo
+  supported_timezones:
+    - UTC
+    - America/New_York
+    - Asia/Taipei
+  forward_fiscal_quarters: 4
+
+postmortem:
+  schema_version: "1.1.0-postmortem1"
+  formula_version: postmortem_revenue_error_v1
+  classification_rule_version: revenue_ape_thresholds_v1
+  classification_thresholds_pct:
+    very_close: "1"
+    close: "3"
+    moderate: "5"
+  default_root: data/forecasts/postmortems
+  include_private_notes: false
+  code_snapshot_paths:
+    - config/current_forecast.yaml
+    - src/current_forecast/models.py
+    - src/current_forecast/money.py
+    - src/current_forecast/locked_store.py
+    - src/current_forecast/postmortem.py
+    - src/current_forecast/postmortem_store.py

@@ -1,40 +1,51 @@
 # Deployment Safety Checklist
 
-## Accepted Scope
-
-This checklist covers a static portfolio deployment of the read-only Dashboard. It does not approve live ingestion, scheduled rebuilding, model training, or investment use.
+## Runtime
 
 | Check | Status | Evidence |
 | --- | --- | --- |
-| UI hides local absolute paths | Passed | Lineage references are validated as project-relative and sanitized before display. |
-| No personal contact identity is bundled | Passed | Source and snapshot scans found no local username, personal contact value, or stored SEC request identity. |
-| Local environment files excluded | Passed | `.env`, `.env.*`, and `.streamlit/secrets.toml` are Git-ignored. |
-| Snapshot archive excluded from Git | Passed | `data/snapshots/*` is ignored; only `.gitkeep` is eligible. |
-| Raw and processed working data excluded | Passed | `data/raw/*` and `data/processed/*` are ignored. |
-| No arbitrary local file input | Passed | `app.py` uses fixed project-relative artifact profiles and exposes no path picker. |
-| Missing files fail clearly | Passed | The loader names the missing project-relative artifact profile and generates no substitute values. |
-| No default live download | Passed | The Dashboard imports no download script and makes no network request. |
-| No default model training | Passed | The Dashboard reads accepted CSVs and reports only; it fits no model or scaler. |
-| No public URL claim | Passed | Documentation provides a startup command, not a claimed hosted endpoint. |
-| Current forecast is availability-gated | Passed | Without a complete current-quarter row, the UI explicitly shows unavailable. |
-| Research disclaimer visible | Passed | English and Chinese views state that the project is a research prototype and not investment advice. |
+| Public profile is read-only | Passed | Public pages load only fixed `data/demo` files. |
+| No live download at startup | Passed | Live SEC/IR scripts are not called by `app.py`. |
+| No model training at startup | Passed | Dashboard reads accepted historical artifacts only. |
+| No arbitrary local file reader | Passed | UI exposes no path or file-upload control. |
+| Missing files fail clearly | Passed | Loaders show a bounded validation error and generate no substitute data. |
+| Local/private stores isolated | Passed | Public Demo does not read or write `data/forecasts/`. |
 
-## Data Profiles
+## Synthetic Demo
 
-- **Full profile:** generated artifacts in `data/processed/`, used in the research workspace.
-- **Demo profile:** a checked-in, read-only subset in `data/demo/`, used when the full profile is absent.
-- The loader selects one complete profile. It never combines a partial full profile with demo files.
-- Demo rows preserve accepted research values and source lineage. No synthetic result is inserted.
+| Check | Status | Evidence |
+| --- | --- | --- |
+| Explicit synthetic flags | Passed | Forecast, Postmortem, and bundle manifest require `is_synthetic=true`. |
+| Separate schema | Passed | Bundle uses `record_type=synthetic_demo_bundle`. |
+| Hash verification | Passed | Canonical JSON, content hashes, and manifest hash are checked before display. |
+| No real identity | Passed | No real fiscal target, Forecast ID, official URL, or private Consensus is present. |
+| No persistence | Passed | Synthetic views have no input or save controls. |
 
-## Secret Handling
+## Secrets And Privacy
 
-The read-only Dashboard needs no secret. Live SEC scripts remain separate command-line tools and require an environment-provided contact identity. A real value must never be committed to source, fixtures, snapshots, documentation, or deployment configuration.
+- `.env`, `.env.*`, `.streamlit/secrets.toml`, private forecast stores, and manual Consensus are Git-ignored.
+- The Dashboard needs no secret. Live clients remain separate and require runtime environment configuration.
+- Source references shown by the UI are safe relative references or filenames, never local absolute paths.
+- Public release validation detects non-placeholder emails, local user paths, suspected secret assignments, symbolic links, private data roots, and files over 10MB.
 
-## Deployment Operator Checks
+## Release Packaging
 
-1. Deploy only tracked source, docs, tests, and `data/demo/`.
-2. Confirm ignored directories are absent from the build context.
-3. Run the complete offline test suite with the SEC environment variable removed.
-4. Verify the app starts without network access.
-5. Recheck desktop and 390px layouts after any Streamlit or Plotly upgrade.
-6. Do not enable live ingestion or model training in the web process.
+- `scripts/build_public_release.py` copies only an explicit allowlist.
+- The public test profile is also allowlisted and uses only checked-in fixtures and `data/demo`; production-pipeline tests remain in the development workspace.
+- It excludes raw, processed, snapshots, review, forecasts, manual Consensus, environments, caches, logs, and `dist`.
+- Existing output is not overwritten unless `--clean` targets a child of this project's `dist/`.
+- Build staging is validated before atomic placement.
+- `public_release_manifest.json` records relative paths, sizes, and SHA-256 hashes.
+- The builder runs no Git command, upload, deployment, or external copy operation.
+
+## Manual Pre-Publication Gate
+
+1. Run the full offline pytest suite with `SEC_USER_AGENT` unset.
+2. Run `python -m pip check`.
+3. Build the release with the allowlist tool.
+4. Re-run the release validator independently.
+5. Launch Public Demo from the release and inspect desktop and 390px layouts.
+6. Confirm no real locked forecasts or Postmortems exist in the release.
+7. Review `public_release_manifest.json` before manual synchronization.
+
+Passing these checks establishes packaging hygiene, not model accuracy or production readiness.

@@ -1,104 +1,64 @@
-# Interview Demo Script
+# Five-Minute Interview Demo
 
-## 30-Second Introduction
+## 30 Seconds: Position The Project
 
-I built an AI-assisted, auditable NVIDIA earnings-nowcast research system using only official SEC and investor-relations data. The project reconstructs what was knowable at each historical forecast date, compares simple baselines with fixed Ridge models on 10 walk-forward quarters, and exposes every included feature through source lineage. The strongest result was a simple Historical Beat baseline, while the uncertainty study remained inconclusive. The point is disciplined evidence and honest evaluation, not a trading signal.
+"This is an auditable NVIDIA revenue nowcast research system. It starts with management guidance, enforces what was knowable at each forecast cutoff, compares simple and Ridge approaches through expanding walk-forward tests, and lets a reviewer trace every included signal to official evidence. v1.1 also adds a disciplined prospective workflow, while the public app shows only clearly labeled synthetic examples."
 
-## Two-Minute Version
+State immediately: this is a research prototype, not investment advice, and it has no real prospective performance record yet.
 
-1. **Problem:** NVIDIA provides revenue guidance, so I asked whether prior guidance behavior and public cloud-growth data improve that midpoint.
-2. **Data:** I collected official SEC filings, companyfacts, earnings exhibits, and official Microsoft and Amazon disclosures. Every source has publication time, retrieval time, fiscal mapping, and immutable snapshot lineage.
-3. **Leakage control:** Each row is reconstructed as of the forecast date. Training is expanding-window and one-step-ahead. Scalers are fit inside each fold, and future actuals or revisions are excluded.
-4. **Results:** On 10 common OOS quarters, Midpoint MAE was USD 2.315B, Historical Beat was USD 0.688B, and AWS-only Ridge was USD 1.494B. Historical Beat was best.
-5. **Uncertainty:** The experimental intervals covered every outcome but were too wide and small-sample constrained, so the conclusion stayed `research_inconclusive`.
-6. **Delivery:** The bilingual Dashboard is read-only and offline. It shows metrics, fold evidence, lineage, and limitations without training a model at runtime.
+## 2 Minutes: v1.0 Historical Research
 
-## Five-Minute Demo Route
+1. Open **Research Overview** and point to 18 consecutive quarters and 10 common OOS quarters.
+2. Open **Point Forecasts**. Explain why Guidance Midpoint is the minimum credible baseline.
+3. Show Historical Beat as the best point baseline in this sample: USD 0.688B MAE versus USD 2.315B for Midpoint.
+4. Show Ridge B as an exploratory AWS-growth comparison, not the winner and not a causal claim.
+5. Open **Evidence & Lineage** and show `published_at <= forecast_as_of_date` for included records.
+6. Open **Prediction Intervals**. Explain that 100% historical coverage came with wide intervals, so the result is `research_inconclusive`.
 
-### 0:00-0:40 - Research Overview
+## 2 Minutes: Current Forecast Workflow
 
-- Open **Research Overview**.
-- Point to 18 historical quarters, 10 OOS quarters, and Historical Beat as the best point model.
-- State the disclaimer and explain that the latest historical row is not presented as a live forecast.
+In Public Demo Mode, open **Current Quarter Forecast**.
 
-### 0:40-1:35 - Point Forecasts
+1. Point to the **Synthetic Demo** warning. It is not a real NVIDIA quarter or forecast.
+2. Show synthetic guidance low/high and the automatically normalized midpoint.
+3. Explain Historical Beat as an expanding mean of earlier officially available results.
+4. Show the optional synthetic Consensus and Expectations Gap.
+5. Explain that Evidence Strength is data sufficiency, not forecast-success probability.
+6. Explain the real Local Research flow: timezone-aware source checks, preview, authoritative recalculation, atomic append-only lock, content hashes, and code snapshot hash.
 
-- Open **Point Forecasts**.
-- Compare actual revenue with all five fixed models.
-- Show MAE: Midpoint USD 2.315B, Historical Beat USD 0.688B, Ridge B USD 1.494B.
-- Emphasize that all models use the same test quarters.
+Do not imply that the public example is locked or that a real Forecast ID exists.
 
-### 1:35-2:20 - Historical Beat
+## 1 Minute: Postmortem
 
-- Open **Historical Beat**.
-- Explain the formula: guidance midpoint multiplied by one plus the expanding historical beat mean.
-- Show the fold table and history count increasing from 8.
-- Point out that each historical actual was available by the forecast cutoff.
+Open **Post-Earnings Review**.
 
-### 2:20-3:05 - External Signals
+1. Point to the synthetic-result warning.
+2. Show signed error, absolute error, APE, and improvement versus Guidance and Consensus.
+3. Explain that a real Local Postmortem can only be created after an official actual is published and must reference an integrity-verified locked forecast.
+4. Clarify that revenue direction versus Guidance or Consensus is not stock-price direction or investment performance.
 
-- Open **External Signals**.
-- Show Azure reported and AWS YoY growth.
-- Explain that Ridge B improved on Midpoint but did not beat Historical Beat.
-- Call out the negative AWS coefficient as non-causal.
+## Close With Limits
 
-### 3:05-3:45 - Prediction Intervals
+"The strongest lesson is methodological: timestamp discipline, simple baselines, and evidence lineage matter more than adding models to a tiny dataset. The next real research need is more prospective quarters, not more algorithm complexity."
 
-- Open **Prediction Intervals**.
-- Show 80% and 90% bands.
-- Explain why 100% coverage with very wide bands is not successful calibration.
+## Common Interview Questions
 
-### 3:45-4:35 - Evidence And Lineage
+**Why not a random split?**  A random split lets later regimes and disclosures influence earlier predictions. Earnings nowcasting is ordered in time, so every test quarter must be predicted from earlier information only.
 
-- Open **Evidence & Lineage**.
-- Select a quarter, model, and feature.
-- Show exact official text, source document, publication date, and relative snapshot reference.
-- Explain the `published_at <= forecast_as_of_date` rule.
+**What is future leakage?**  It is using a source, revision, actual result, scaler statistic, or model decision that was not available at the forecast cutoff.
 
-### 4:35-5:00 - Data Quality And Close
+**Why did a simple model beat Ridge?**  With 18 rows, stable historical under-guidance behavior carried more repeatable signal than noisy external-feature coefficients.
 
-- Open **Data Quality**.
-- Summarize frozen reproduction, offline tests, missing-value policy, and limitations.
-- Close with: more verified history would add more value than a more complex model.
+**Why not XGBoost?**  The sample is far too small to justify a flexible learner. It would add tuning degrees of freedom without credible validation power.
 
-## Interview Questions
+**Why can 100% interval coverage be bad?**  Coverage can be achieved by making intervals very wide. Calibration needs both reliable coverage and useful sharpness across more observations.
 
-### Why not use a random split?
+**How is the data verified?**  Official source snapshots, publication timestamps, fiscal mapping, normalized units, row-level lineage, as-of filters, review queues, and offline regression tests.
 
-Quarterly disclosures arrive in sequence. A random split would allow later regimes and source definitions to influence earlier predictions. Expanding-window evaluation matches the actual forecasting workflow.
+**What did Codex do?**  Codex assisted with implementation, test scaffolding, documentation, and iterative verification under explicit requirements.
 
-### What is future leakage here?
+**What did you do?**  I defined the research question, split the work into acceptance phases, specified data definitions, set leakage controls, reviewed sources and edge cases, challenged inconsistent results, and decided how findings should be interpreted and presented.
 
-Leakage means using a fact, revision, scaler statistic, or target outcome that was not available at the historical forecast cutoff. The project prevents this with publication timestamps, actual-availability dates, fold ordering, and lineage checks.
+**Why is this relevant to a Data Analyst role?**  It demonstrates source evaluation, time-aware data modeling, reconciliation, quality controls, reproducible metrics, and communication to nontechnical reviewers.
 
-### Why did a simple model beat Ridge?
-
-NVIDIA's historical guidance conservatism was directly related to the target. With only 18 rows, Ridge coefficients are more exposed to time trends, omitted variables, and regime changes. Simplicity reduced estimation noise.
-
-### Why not use XGBoost?
-
-Eighteen rows cannot support a credible nonlinear model comparison. A more flexible model would add degrees of freedom without enough independent observations to estimate or validate them.
-
-### Why is 100% interval coverage not necessarily good?
-
-Coverage can be increased by widening the range. These intervals covered every outcome but were broad and quantile-rank limited, so they did not demonstrate useful production calibration.
-
-### How was the data validated?
-
-Each number retains official source URL, exact text or XBRL concept, publication time, snapshot, fiscal period, and review status. Business rules reject YTD-as-quarter mistakes, future publication dates, unresolved conflicts, missing sources, and silent zero filling.
-
-### What did Codex do?
-
-Codex assisted with implementation, fixture construction, repetitive data-pipeline work, test generation, documentation, and UI iteration. Its output was treated as work to inspect and verify, not as an authority.
-
-### What decisions did you make personally?
-
-I defined the research question, split the work into acceptance phases, specified financial-data semantics, set anti-leakage rules, designed acceptance tests, challenged inconsistent results, interpreted the evidence, and decided the product scope. The development was AI-assisted; the judgment and acceptance responsibility remained human.
-
-### Why is this relevant to a Data Analyst role?
-
-It demonstrates source reconciliation, temporal data modeling, quality controls, reproducible metrics, stakeholder-friendly visualization, and the ability to explain why a result is limited rather than oversell it.
-
-### What is missing before production use?
-
-More historical regimes, automated source-change monitoring, independent validation, stronger interval calibration evidence, operational observability, security review, and a defined governance process. The current project should remain a research prototype.
+**What is missing for production?**  More real prospective quarters, operational source monitoring, independent review, calibrated uncertainty, access control, durable storage, alerting, and formal model-risk governance.
