@@ -1,0 +1,114 @@
+project:
+  name: nvda_earnings_nowcast
+  phase: 1
+  sec_user_agent_env: SEC_USER_AGENT
+  notes:
+    - "Phase 1 defines sources and interfaces only; extraction coverage is not claimed complete."
+    - "Investor Relations pages may change structure; field extraction must be verified per source."
+
+sec:
+  base_url: "https://data.sec.gov"
+  request_interval_seconds: 0.2
+  timeout_seconds: 20
+  max_retries: 3
+  forms:
+    - "10-Q"
+    - "10-K"
+    - "8-K"
+  standard_fact_concepts:
+    total_revenue:
+      taxonomy: "us-gaap"
+      concepts:
+        - "RevenueFromContractWithCustomerExcludingAssessedTax"
+        - "Revenues"
+        - "SalesRevenueNet"
+    capital_expenditures:
+      taxonomy: "us-gaap"
+      concepts:
+        - "PaymentsToAcquirePropertyPlantAndEquipment"
+
+tsmc:
+  monthly_revenue_url_template: "https://investor.tsmc.com/english/monthly-revenue/{year}"
+  extraction_status: "framework_only"
+
+companies:
+  NVDA:
+    name: "NVIDIA Corporation"
+    cik: "0001045810"
+    ticker: "NVDA"
+    fiscal_calendar:
+      type: "nvidia_454_week"
+      fiscal_year_end_rule: "last_sunday_of_january"
+    sec:
+      forms:
+        - "10-Q"
+        - "10-K"
+        - "8-K"
+      company_specific_xbrl_status: "research_required"
+    investor_relations:
+      financial_reports_url: "https://investor.nvidia.com/financial-info/financial-reports/default.aspx"
+      earnings_releases_url: "https://investor.nvidia.com/news/press-releases/default.aspx"
+      extraction_status: "framework_only"
+      fields:
+        total_revenue: "earnings_release_or_sec_xbrl"
+        data_center_revenue: "earnings_release_or_company_specific_xbrl"
+        management_guidance: "earnings_release_text"
+        china_revenue_assumption: "earnings_release_text"
+  MSFT:
+    name: "Microsoft Corporation"
+    cik: "0000789019"
+    ticker: "MSFT"
+    fiscal_calendar:
+      type: "month_day"
+      fiscal_year_end: "06-30"
+    investor_relations:
+      earnings_url: "https://www.microsoft.com/en-us/investor/earnings"
+      extraction_status: "framework_only"
+      fields:
+        revenue: "earnings_release_or_sec_xbrl"
+        capital_expenditures: "earnings_call_text_or_cash_flow_statement"
+        cloud_revenue_growth: "earnings_release_or_call_text"
+        gpu_cpu_or_short_lived_asset_share: "earnings_call_text"
+  GOOGL:
+    name: "Alphabet Inc."
+    cik: "0001652044"
+    ticker: "GOOGL"
+    fiscal_calendar:
+      type: "month_day"
+      fiscal_year_end: "12-31"
+    investor_relations:
+      investor_url: "https://abc.xyz/investor/"
+      extraction_status: "framework_only"
+      fields:
+        revenue: "earnings_release_or_sec_xbrl"
+        capital_expenditures: "earnings_call_text_or_cash_flow_statement"
+        cloud_revenue_growth: "earnings_release_or_call_text"
+  AMZN:
+    name: "Amazon.com, Inc."
+    cik: "0001018724"
+    ticker: "AMZN"
+    fiscal_calendar:
+      type: "month_day"
+      fiscal_year_end: "12-31"
+    investor_relations:
+      investor_url: "https://ir.aboutamazon.com/"
+      extraction_status: "framework_only"
+      fields:
+        revenue: "earnings_release_or_sec_xbrl"
+        capital_expenditures: "earnings_release_or_cash_flow_statement"
+        aws_revenue_growth: "earnings_release_or_call_text"
+  META:
+    name: "Meta Platforms, Inc."
+    cik: "0001326801"
+    ticker: "META"
+    fiscal_calendar:
+      type: "month_day"
+      fiscal_year_end: "12-31"
+    investor_relations:
+      investor_url: "https://investor.atmeta.com/"
+      extraction_status: "framework_only"
+      fields:
+        revenue: "earnings_release_or_sec_xbrl"
+        capital_expenditures: "earnings_release_or_cash_flow_statement"
+        management_guidance: "earnings_release_text"
+

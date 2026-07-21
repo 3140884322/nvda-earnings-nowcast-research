@@ -1,0 +1,67 @@
+target_fiscal_year,target_fiscal_quarter,model_name,alpha,merge_status,max_abs_diff,reproduction_status
+2025,Q4,Guidance Midpoint Baseline,,both,0.0,matched
+2025,Q4,Historical Guidance Beat Baseline,,both,0.0,matched
+2025,Q4,Ridge Model A,0.1,both,5.551115123125783e-17,matched
+2025,Q4,Ridge Model A,1.0,both,6.938893903907227e-17,matched
+2025,Q4,Ridge Model A,10.0,both,0.0,matched
+2025,Q4,Ridge Model B,0.1,both,2.7755575615628914e-17,matched
+2025,Q4,Ridge Model B,1.0,both,7.105427357601002e-15,matched
+2025,Q4,Ridge Model B,10.0,both,6.938893903907227e-17,matched
+2025,Q4,Ridge Model C,0.1,both,8.359198749863238e-17,matched
+2025,Q4,Ridge Model C,1.0,both,7.28583859910259e-17,matched
+2025,Q4,Ridge Model C,10.0,both,7.105427357601002e-15,matched
+2026,Q1,Guidance Midpoint Baseline,,both,0.0,matched
+2026,Q1,Historical Guidance Beat Baseline,,both,0.0,matched
+2026,Q1,Ridge Model A,0.1,both,1.3877787807814457e-17,matched
+2026,Q1,Ridge Model A,1.0,both,5.551115123125783e-17,matched
+2026,Q1,Ridge Model A,10.0,both,1.3877787807814457e-17,matched
+2026,Q1,Ridge Model B,0.1,both,2.7755575615628914e-17,matched
+2026,Q1,Ridge Model B,1.0,both,7.105427357601002e-15,matched
+2026,Q1,Ridge Model B,10.0,both,7.105427357601002e-15,matched
+2026,Q1,Ridge Model C,0.1,both,6.938893903907227e-17,matched
+2026,Q1,Ridge Model C,1.0,both,4.163336342344337e-17,matched
+2026,Q1,Ridge Model C,10.0,both,2.7755575615628914e-17,matched
+2026,Q2,Guidance Midpoint Baseline,,both,0.0,matched
+2026,Q2,Historical Guidance Beat Baseline,,both,9.020562075079396e-17,matched
+2026,Q2,Ridge Model A,0.1,both,8.673617379884034e-17,matched
+2026,Q2,Ridge Model A,1.0,both,9.714451465470121e-17,matched
+2026,Q2,Ridge Model A,10.0,both,1.1102230246251563e-16,matched
+2026,Q2,Ridge Model B,0.1,both,5.551115123125783e-17,matched
+2026,Q2,Ridge Model B,1.0,both,4.440892098500626e-16,matched
+2026,Q2,Ridge Model B,10.0,both,6.938893903907227e-17,matched
+2026,Q2,Ridge Model C,0.1,both,9.020562075079396e-17,matched
+2026,Q2,Ridge Model C,1.0,both,5.551115123125783e-17,matched
+2026,Q2,Ridge Model C,10.0,both,1.1102230246251563e-16,matched
+2026,Q3,Guidance Midpoint Baseline,,both,4.440892098500626e-16,matched
+2026,Q3,Historical Guidance Beat Baseline,,both,2.220446049250313e-16,matched
+2026,Q3,Ridge Model A,0.1,both,6.938893903907227e-17,matched
+2026,Q3,Ridge Model A,1.0,both,7.806255641895632e-17,matched
+2026,Q3,Ridge Model A,10.0,both,7.63278329429795e-17,matched
+2026,Q3,Ridge Model B,0.1,both,1.7347234759768068e-17,matched
+2026,Q3,Ridge Model B,1.0,both,2.220446049250313e-16,matched
+2026,Q3,Ridge Model B,10.0,both,1.3877787807814457e-17,matched
+2026,Q3,Ridge Model C,0.1,both,9.714451465470121e-17,matched
+2026,Q3,Ridge Model C,1.0,both,8.326672684688674e-17,matched
+2026,Q3,Ridge Model C,10.0,both,9.540979117872439e-17,matched
+2026,Q4,Guidance Midpoint Baseline,,both,0.0,matched
+2026,Q4,Historical Guidance Beat Baseline,,both,6.938893903907228e-18,matched
+2026,Q4,Ridge Model A,0.1,both,7.979727989493313e-17,matched
+2026,Q4,Ridge Model A,1.0,both,6.245004513516506e-17,matched
+2026,Q4,Ridge Model A,10.0,both,4.163336342344337e-17,matched
+2026,Q4,Ridge Model B,0.1,both,5.551115123125783e-17,matched
+2026,Q4,Ridge Model B,1.0,both,6.591949208711867e-17,matched
+2026,Q4,Ridge Model B,10.0,both,4.8572257327350605e-17,matched
+2026,Q4,Ridge Model C,0.1,both,6.938893903907227e-17,matched
+2026,Q4,Ridge Model C,1.0,both,6.938893903907227e-17,matched
+2026,Q4,Ridge Model C,10.0,both,7.63278329429795e-17,matched
+2027,Q1,Guidance Midpoint Baseline,,both,0.0,matched
+2027,Q1,Historical Guidance Beat Baseline,,both,6.938893903907228e-18,matched
+2027,Q1,Ridge Model A,0.1,both,6.245004513516506e-17,matched
+2027,Q1,Ridge Model A,1.0,both,6.938893903907228e-18,matched
+2027,Q1,Ridge Model A,10.0,both,8.326672684688674e-17,matched
+2027,Q1,Ridge Model B,0.1,both,5.551115123125783e-17,matched
+2027,Q1,Ridge Model B,1.0,both,3.2959746043559335e-17,matched
+2027,Q1,Ridge Model B,10.0,both,2.220446049250313e-16,matched
+2027,Q1,Ridge Model C,0.1,both,8.326672684688674e-17,matched
+2027,Q1,Ridge Model C,1.0,both,8.326672684688674e-17,matched
+2027,Q1,Ridge Model C,10.0,both,6.938893903907227e-17,matched

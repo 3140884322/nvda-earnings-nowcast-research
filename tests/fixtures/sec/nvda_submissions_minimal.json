@@ -1,0 +1,98 @@
+{
+  "cik": "0001045810",
+  "entityType": "operating",
+  "exchanges": [
+    "Nasdaq"
+  ],
+  "filings": {
+    "recent": {
+      "acceptanceDateTime": [
+        "2026-07-02T13:23:16.000Z",
+        "2026-05-20T20:35:52.000Z",
+        "2026-02-25T21:42:19.000Z"
+      ],
+      "accessionNumber": [
+        "0001045810-26-000060",
+        "0001045810-26-000052",
+        "0001045810-26-000021"
+      ],
+      "act": [
+        "34",
+        "34",
+        "34"
+      ],
+      "core_type": [
+        "XBRL",
+        "XBRL",
+        "XBRL"
+      ],
+      "fileNumber": [
+        "000-23985",
+        "000-23985",
+        "000-23985"
+      ],
+      "filingDate": [
+        "2026-07-02",
+        "2026-05-20",
+        "2026-02-25"
+      ],
+      "filmNumber": [
+        "261148237",
+        "261004576",
+        "26679581"
+      ],
+      "form": [
+        "8-K",
+        "10-Q",
+        "10-K"
+      ],
+      "isInlineXBRL": [
+        1,
+        1,
+        1
+      ],
+      "isXBRL": [
+        1,
+        1,
+        1
+      ],
+      "isXBRLNumeric": [
+        0,
+        1,
+        null
+      ],
+      "items": [
+        "5.02",
+        "",
+        ""
+      ],
+      "primaryDocDescription": [
+        "8-K",
+        "10-Q",
+        "10-K"
+      ],
+      "primaryDocument": [
+        "nvda-20260628.htm",
+        "nvda-20260426.htm",
+        "nvda-20260125.htm"
+      ],
+      "reportDate": [
+        "2026-06-28",
+        "2026-04-26",
+        "2026-01-25"
+      ],
+      "size": [
+        138094,
+        7515560,
+        11461765
+      ]
+    }
+  },
+  "fiscalYearEnd": "0131",
+  "name": "NVIDIA CORP",
+  "sic": "3674",
+  "sicDescription": "Semiconductors & Related Devices",
+  "tickers": [
+    "NVDA"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "outputs": {
+    "companyfacts": "tests/fixtures/sec/nvda_companyfacts_minimal.json",
+    "submissions": "tests/fixtures/sec/nvda_submissions_minimal.json"
+  },
+  "source_snapshots": {
+    "companyfacts": "data/snapshots/20260720T180747342958+0000_NVDA_sec_edgar_raw_d14742935d52414bb1b4bdbdf324c620.json",
+    "submissions": "data/snapshots/20260720T180746552211+0000_NVDA_sec_edgar_raw_775bc5f9513b455aaba5dd35a8bfec00.json"
+  },
+  "ticker": "NVDA",
+  "trimming": {
+    "companyfacts": "kept cik, entityName, selected us-gaap concepts, and recent USD rows with SEC row fields",
+    "submissions": "kept top-level identity fields and one recent filing for each of 8-K, 10-Q, and 10-K"
+  }
+}

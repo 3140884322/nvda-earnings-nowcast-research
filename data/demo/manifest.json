@@ -1,0 +1,51 @@
+{
+  "bundle_version": "phase5b-1",
+  "files": {
+    "nvda_baseline_predictions.csv": {
+      "rows": 18,
+      "sha256": "8b9c3140c902735ca58969997d0bffaed0598f26f918d22312924d4dba4b1dcb"
+    },
+    "nvda_guidance_actuals.csv": {
+      "rows": 18,
+      "sha256": "5c3d1ae648bc56d18989df490f25dfa93eb902fcfa656e1813676d5434df9798"
+    },
+    "nvda_modeling_dataset_phase4b1.csv": {
+      "rows": 18,
+      "sha256": "a548baa99c50cfe19062f7e727abc9ed4af1b21f31b513aa8e5121f24de34c00"
+    },
+    "nvda_phase4b1_lineage.csv": {
+      "rows": 54,
+      "sha256": "f13fca3cbe27c299f54ac4e40207e0633a38d37b33f5cf6c2ac4a648cd109c97"
+    },
+    "nvda_phase4b5_fold_diagnostics.csv": {
+      "rows": 90,
+      "sha256": "031e4930848a4a3719ba8773236c1b6562e3d5ab71e27a367604b128a838c219"
+    },
+    "nvda_phase4b5_quarter_influence.csv": {
+      "rows": 40,
+      "sha256": "203ae29b65adbc9be4ee2c0c591e9d355b10fcb9dc70f849ba922389880ecd17"
+    },
+    "nvda_phase4b5_walkforward_predictions.csv": {
+      "rows": 110,
+      "sha256": "49b1fbdd4a449bf95eed7853836d9267a99b31c9b9b9c8b9338ef85fd4490dee"
+    },
+    "nvda_phase4c1_interval_metrics.csv": {
+      "rows": 18,
+      "sha256": "3caafd41f8d62695da6d5d17477db34d39480b5f2c082c213f59cc426b5ce4bc"
+    },
+    "nvda_phase4c1_prediction_intervals.csv": {
+      "rows": 60,
+      "sha256": "55cc590a7ec24ad184043aabe04059981af446603062bf207af640fc240215a6"
+    },
+    "phase4a_reproduction_check.csv": {
+      "rows": 66,
+      "sha256": "e30b908c31212c8e2376ef76bc5dfd95371279c734b834f379cee0acb7a76346"
+    },
+    "phase4b6_historical_beat_fold_audit.csv": {
+      "rows": 10,
+      "sha256": "27572613729fae596d0dc821c4585261143973a8c7122c0f89025c4a7f91b199"
+    }
+  },
+  "lineage_policy": "included_rows_only",
+  "source_profile": "accepted_processed_artifacts"
+}
